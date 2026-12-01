@@ -25,7 +25,7 @@ namespace tests;
 use Digitick\Sepa\PaymentInformation;
 use Digitick\Sepa\TransferFile\Factory\TransferFileFacadeFactory;
 
-class CustomerDirectDebitFacadeTest extends \PHPUnit_Framework_TestCase
+class CustomerDirectDebitFacadeTest extends \PHPUnit\Framework\TestCase
 {
     protected $schema;
 
@@ -34,7 +34,7 @@ class CustomerDirectDebitFacadeTest extends \PHPUnit_Framework_TestCase
      */
     protected $dom;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->schema = __DIR__ . "/pain.008.002.02.xsd";
         $this->dom = new \DOMDocument('1.0', 'UTF-8');
@@ -44,9 +44,8 @@ class CustomerDirectDebitFacadeTest extends \PHPUnit_Framework_TestCase
      * Test creation of file via Factory and Facade
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testValidFileCreationWithFacade($schema)
     {
         $directDebit = TransferFileFacadeFactory::createDirectDebit('test123', 'Me', $schema);
@@ -87,9 +86,8 @@ class CustomerDirectDebitFacadeTest extends \PHPUnit_Framework_TestCase
      * Test creation of file via Factory and Facade
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testValidFileCreationWithFacadeWithoutBic($schema)
     {
         if ($schema === 'pain.008.002.02') {
@@ -130,7 +128,7 @@ class CustomerDirectDebitFacadeTest extends \PHPUnit_Framework_TestCase
     /**
      * @return array
      */
-    public function provideSchema()
+    public static function provideSchema()
     {
         return array(
             array('pain.008.001.02'),

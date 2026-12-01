@@ -4,7 +4,7 @@ namespace tests;
 
 use Digitick\Sepa\TransferInformation\CustomerDirectDebitTransferInformation;
 
-class CustomerDirectDebitTransferInformationTest extends \PHPUnit_Framework_TestCase
+class CustomerDirectDebitTransferInformationTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Tests whether the EndToEndId equals the name if no other identifier was supplied

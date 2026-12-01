@@ -29,7 +29,7 @@ use Digitick\Sepa\PaymentInformation;
 use Digitick\Sepa\TransferFile\CustomerDirectDebitTransferFile;
 use Digitick\Sepa\TransferInformation\CustomerDirectDebitTransferInformation;
 
-class TestFileSanityCheckTest extends \PHPUnit_Framework_TestCase
+class TestFileSanityCheckTest extends \PHPUnit\Framework\TestCase
 {
     protected $schema;
 
@@ -38,7 +38,7 @@ class TestFileSanityCheckTest extends \PHPUnit_Framework_TestCase
      */
     protected $dom;
 
-    protected function setUp()
+    protected function setUp(): void
     {
 
         $this->dom = new \DOMDocument('1.0', 'UTF-8');
@@ -46,8 +46,8 @@ class TestFileSanityCheckTest extends \PHPUnit_Framework_TestCase
 
     /**
      * Sanity check: test reference file with XSD.
-     * @dataProvider painProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('painProvider')]
     public function testSanity($pain)
     {
         $schema = __DIR__ . '/' . $pain . '.xsd';
@@ -56,7 +56,7 @@ class TestFileSanityCheckTest extends \PHPUnit_Framework_TestCase
         $this->assertTrue($validated);
     }
 
-    public function painProvider() {
+    public static function painProvider() {
         return array(
             array('pain.001.001.03'),
             array('pain.001.002.03'),

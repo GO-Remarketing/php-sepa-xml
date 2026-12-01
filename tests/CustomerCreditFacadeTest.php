@@ -7,16 +7,15 @@ use Digitick\Sepa\TransferFile\Factory\TransferFileFacadeFactory;
 /**
  * Class CustomerCreditFacadeTest
  */
-class CustomerCreditFacadeTest extends \PHPUnit_Framework_TestCase
+class CustomerCreditFacadeTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Test creation of file via Factory and Facade
      *
      * @param string $schema
-     *
-     * @dataProvider schemaProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('schemaProvider')]
     public function testValidFileCreationWithFacade($schema)
     {
         $dom = new \DOMDocument('1.0', 'UTF-8');
@@ -52,9 +51,8 @@ class CustomerCreditFacadeTest extends \PHPUnit_Framework_TestCase
      * Test creation of file via Factory and Facade
      *
      * @param string $schema
-     *
-     * @dataProvider schemaProviderEmptyBic
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('schemaProviderEmptyBic')]
     public function testValidFileCreationWithFacadeWithoutDebtorBic($schema)
     {
 
@@ -88,7 +86,7 @@ class CustomerCreditFacadeTest extends \PHPUnit_Framework_TestCase
     /**
      * @return array
      */
-    public function schemaProvider()
+    public static function schemaProvider()
     {
         return array(
             array("pain.001.001.03"),
@@ -100,7 +98,7 @@ class CustomerCreditFacadeTest extends \PHPUnit_Framework_TestCase
     /**
      * @return array
      */
-    public function schemaProviderEmptyBic()
+    public static function schemaProviderEmptyBic()
     {
         return array(
             array("pain.001.001.03"),

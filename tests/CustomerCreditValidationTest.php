@@ -31,7 +31,7 @@ use Digitick\Sepa\TransferInformation\CustomerCreditTransferInformation;
 /**
  * Various schema validation tests.
  */
-class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
+class CustomerCreditValidationTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -42,7 +42,7 @@ class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
     /**
      * Setup
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->dom = new \DOMDocument('1.0', 'UTF-8');
     }
@@ -51,9 +51,8 @@ class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
      * Sanity check: test reference file with XSD.
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testSanity($schema)
     {
         $this->dom->load(__DIR__ . '/' . $schema . '.xml');
@@ -66,9 +65,8 @@ class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
      * Test a transfer file with one payment and one transaction.
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testSinglePaymentSingleTrans($schema)
     {
         $groupHeader = new GroupHeader('transferID', 'Me');
@@ -101,9 +99,8 @@ class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
      * Test a transfer file with one payment and several transactions.
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testSinglePaymentMultiTrans($schema)
     {
         $groupHeader = new GroupHeader('transferID', 'Me');
@@ -133,14 +130,14 @@ class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
 
     /**
      * Test that a transferfile without Payments throws understandable exception
-     * @expectedException \Digitick\Sepa\Exception\InvalidTransferFileConfiguration
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testInvalidTransferFileThrowsException($schema)
     {
+        $this->expectException(\Digitick\Sepa\Exception\InvalidTransferFileConfiguration::class);
+
         $groupHeader = new GroupHeader('transferID', 'Me');
         $sepaFile = new CustomerCreditTransferFile($groupHeader);
 
@@ -152,9 +149,8 @@ class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
      * Test correct calulation of controlsum and transaction count
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testControlSumAndTransactionCount($schema)
     {
         $groupHeader = new GroupHeader('transferID', 'Me');
@@ -192,9 +188,8 @@ class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
      * Test the payment informations in the xml
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testPaymentMetaData($schema)
     {
         $groupHeader = new GroupHeader('transferID', 'Me');
@@ -240,9 +235,8 @@ class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
      * Test the payment informations in the xml
      *
      * @param string[] $schema
-     *
-     * @dataProvider provideAddressTests
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideAddressTests')]
     public function testCreditorAddressGeneration(array $address)
     {
         $schema = "pain.001.001.03"; // Addresses are only supported using this pain format.
@@ -304,9 +298,8 @@ class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
      * Test a transfer file with several payments, several transactions each.
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testMultiPaymentMultiTrans($schema)
     {
         $groupHeader = new GroupHeader('transferID', 'Me');
@@ -364,9 +357,8 @@ class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
      * Test the payment informations in the xml
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testUmlautConversion($schema)
     {
         $groupHeader = new GroupHeader('transferID', 'Only A-Z without äöüßÄÖÜ initiatingPartyName');
@@ -411,9 +403,8 @@ class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
      * http://www.swift.com/assets/corporates/documents/business_areas/ebam_standards_mx/business/x68910b9357eed3cf49770d42b07d70f1.htm
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testSinglePaymentOtherCreationDateTimeFormat($schema)
     {
         $dateTimeFormat = 'Y-m-d\TH:i:s.000P';
@@ -455,9 +446,8 @@ class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
      * Test a transfer file with one payment without remittance information
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testSinglePaymentSingleTransWithoutRemitttanceInformation($schema)
     {
         $groupHeader = new GroupHeader('transferID', 'Me');
@@ -489,9 +479,8 @@ class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
      * Test a transfer file with one payment without remittance information
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testSinglePaymentSingleTransWithStructuredCreditorReference($schema)
     {
         $groupHeader = new GroupHeader('transferID', 'Me');
@@ -537,7 +526,7 @@ class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
     /**
      * @return array
      */
-    public function provideSchema()
+    public static function provideSchema()
     {
         return array(
             array("pain.001.001.03"),
@@ -549,7 +538,7 @@ class CustomerCreditValidationTest extends \PHPUnit_Framework_TestCase
     /**
      * @return string[]
      */
-    public function provideAddressTests()
+    public static function provideAddressTests()
     {
         return array(
             array(array('CH', array('Teststreet 1', '21345 Somewhere'))),

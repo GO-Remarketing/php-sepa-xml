@@ -30,7 +30,7 @@ use Digitick\Sepa\PaymentInformation;
 use Digitick\Sepa\TransferFile\CustomerDirectDebitTransferFile;
 use Digitick\Sepa\TransferInformation\CustomerDirectDebitTransferInformation;
 
-class CustomerDirectDebitValidationTest extends \PHPUnit_Framework_TestCase
+class CustomerDirectDebitValidationTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -41,7 +41,7 @@ class CustomerDirectDebitValidationTest extends \PHPUnit_Framework_TestCase
     /**
      * Setup
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->dom = new \DOMDocument('1.0', 'UTF-8');
     }
@@ -50,9 +50,8 @@ class CustomerDirectDebitValidationTest extends \PHPUnit_Framework_TestCase
      * Sanity check: test reference file with XSD.
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testSanity($schema)
     {
         $this->dom->load(__DIR__ . '/' . $schema . '.xml');
@@ -64,9 +63,8 @@ class CustomerDirectDebitValidationTest extends \PHPUnit_Framework_TestCase
      * Test a transfer file with one payment and one transaction.
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testSinglePaymentSingleTrans($schema)
     {
         $groupHeader = new GroupHeader('transferID', 'Me');
@@ -100,9 +98,8 @@ class CustomerDirectDebitValidationTest extends \PHPUnit_Framework_TestCase
      * Test a transfer file with one payment and one transaction.
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testSinglePaymentSingleTransWithStructuredCreditorReference($schema)
     {
         $groupHeader = new GroupHeader('transferID', 'Me');
@@ -145,15 +142,14 @@ class CustomerDirectDebitValidationTest extends \PHPUnit_Framework_TestCase
     }
 
     /**
-     * @expectedException \Digitick\Sepa\Exception\InvalidTransferFileConfiguration
-     * @expectedExceptionMessage Payment must contain a SequenceType
-     *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testValidationFailureSeqType($schema)
     {
+        $this->expectException(\Digitick\Sepa\Exception\InvalidTransferFileConfiguration::class);
+        $this->expectExceptionMessage('Payment must contain a SequenceType');
+
         $groupHeader = new GroupHeader('transferID', 'Me');
         $sepaFile = new CustomerDirectDebitTransferFile($groupHeader);
 
@@ -169,15 +165,14 @@ class CustomerDirectDebitValidationTest extends \PHPUnit_Framework_TestCase
     }
 
     /**
-     * @expectedException \Digitick\Sepa\Exception\InvalidTransferFileConfiguration
-     * @expectedExceptionMessage Payment must contain a CreditorSchemeId
-     *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testValidationFailureCreditorId($schema)
     {
+        $this->expectException(\Digitick\Sepa\Exception\InvalidTransferFileConfiguration::class);
+        $this->expectExceptionMessage('Payment must contain a CreditorSchemeId');
+
         $groupHeader = new GroupHeader('transferID', 'Me');
         $sepaFile = new CustomerDirectDebitTransferFile($groupHeader);
 
@@ -197,9 +192,8 @@ class CustomerDirectDebitValidationTest extends \PHPUnit_Framework_TestCase
      * Test the payment informations in the xml
      *
      * @param string $schema
-     *
-     * @dataProvider provideSchema
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideSchema')]
     public function testUmlautConversion($schema)
     {
         $groupHeader = new GroupHeader('transferID', 'Only A-Z without äöüßÄÖÜ initiatingPartyName');
@@ -246,7 +240,7 @@ class CustomerDirectDebitValidationTest extends \PHPUnit_Framework_TestCase
     /**
      * @return array
      */
-    public function provideSchema()
+    public static function provideSchema()
     {
         return array(
             array('pain.008.001.02'),
@@ -257,8 +251,8 @@ class CustomerDirectDebitValidationTest extends \PHPUnit_Framework_TestCase
 
     /**
      * Test a transfer file with one payment and one transaction.
-     * @dataProvider scenarios
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('scenarios')]
     public function testDomBuilderAcceptsPainFormatAsConstructor($scenario)
     {
         $groupHeader = new GroupHeader('transferID', 'Me');
@@ -298,7 +292,7 @@ class CustomerDirectDebitValidationTest extends \PHPUnit_Framework_TestCase
     /**
      * @return array
      */
-    public function scenarios()
+    public static function scenarios()
     {
 
         $scenarios = array();

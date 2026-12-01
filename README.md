@@ -43,6 +43,25 @@ Specific version, API stability
 "digitick/sepa-xml" : "1.1.*"
 ```
 
+## Testing this maintenance branch
+
+The library retains its PHP `>=5.3.2` runtime requirement and 1.6.2 API.
+Development dependencies and tests use PHPUnit 10.5 and require PHP 8.1 or later.
+The test configuration enables `E_ALL` and fails on deprecations, warnings and notices.
+
+```bash
+composer install
+php bin/phpunit --display-all-issues
+```
+
+Enable BCMath to exercise decimal amount conversion. The Spanish locale
+`es_ES.UTF-8` enables the existing locale regression. The missing-BCMath
+exception can also be checked separately:
+
+```bash
+php -d disable_functions=bcscale,bcmul bin/phpunit --filter exceptionIsThrownIfBcMathExtensionIsNotAvailableAndInputIsFloat
+```
+
 ## Documentation
 
 * [handling Direct Debits](doc/direct_debit.md)

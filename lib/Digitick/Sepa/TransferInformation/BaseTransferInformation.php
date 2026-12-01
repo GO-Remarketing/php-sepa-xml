@@ -115,7 +115,7 @@ class BaseTransferInformation implements TransferInformationInterface
                 throw new InvalidArgumentException('Using floats for amount is only possible with bcmath enabled');
             }
             bcscale(2);
-            $amount = (integer)bcmul(sprintf('%01.4F', $amount), '100');
+            $amount = (int)bcmul(sprintf('%01.4F', $amount), '100');
         }
         $this->transferAmount = $amount;
         $this->iban = $iban;

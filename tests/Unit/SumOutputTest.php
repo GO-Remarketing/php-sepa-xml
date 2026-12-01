@@ -14,7 +14,7 @@ use Digitick\Sepa\PaymentInformation;
 use Digitick\Sepa\TransferFile\Factory\TransferFileFacadeFactory;
 use Digitick\Sepa\TransferInformation\CustomerDirectDebitTransferInformation;
 
-class SumOutputTest extends \PHPUnit_Framework_TestCase
+class SumOutputTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * @var \DOMXPath
@@ -59,9 +59,7 @@ class SumOutputTest extends \PHPUnit_Framework_TestCase
         $this->directDebitXpath->registerNamespace('sepa', 'urn:iso:std:iso:20022:tech:xsd:pain.008.002.02');
     }
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function validSumIsCalculatedCorrectly()
     {
         $this->createDirectDebitXpathObject('19.99');
@@ -82,9 +80,7 @@ class SumOutputTest extends \PHPUnit_Framework_TestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function floatSumIsCalculatedCorrectly()
     {
         $this->createDirectDebitXpathObject('19.999');
@@ -105,9 +101,7 @@ class SumOutputTest extends \PHPUnit_Framework_TestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function floatSumIsCalculatedCorrectlyWithNonEnglishLocale()
     {
         $result = setlocale(LC_ALL, 'es_ES.UTF-8', 'es_ES@UTF-8', 'spanish');
@@ -134,9 +128,7 @@ class SumOutputTest extends \PHPUnit_Framework_TestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function floatsAreAcceptedIfBcMathExtensionIsAvailable()
     {
         if (!function_exists('bcscale')) {
@@ -151,12 +143,11 @@ class SumOutputTest extends \PHPUnit_Framework_TestCase
         $this->assertEquals(1999, $transfer->getTransferAmount());
     }
 
-    /**
-     * @test
-     * @expectedException \Digitick\Sepa\Exception\InvalidArgumentException
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function exceptionIsThrownIfBcMathExtensionIsNotAvailableAndInputIsFloat()
     {
+        $this->expectException(\Digitick\Sepa\Exception\InvalidArgumentException::class);
+
         if (function_exists('bcscale')) {
             $this->markTestSkipped('bcmath extension available, not possible to test exceptions');
         }

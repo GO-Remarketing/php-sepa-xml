@@ -8,21 +8,17 @@ namespace Unit\Digitick\Sepa;
 
 use Digitick\Sepa\PaymentInformation;
 
-class PaymentInformationTest extends \PHPUnit_Framework_TestCase
+class PaymentInformationTest extends \PHPUnit\Framework\TestCase
 {
 
-    /**
-     * @tests
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function dateIsReturnedInDefaultFormat() {
         $pi = new PaymentInformation('1', 'DE121212121212121212', 'DE1212121212121212', 'Jon Doe');
         $pi->setDueDate(new \DateTime('2017-08-31 12:13:14'));
         $this->assertEquals('2017-08-31', $pi->getDueDate());
     }
 
-    /**
-     * @tests
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function dateIsReturnedWithGivenFormat() {
         $pi = new PaymentInformation('1', 'DE121212121212121212', 'DE1212121212121212', 'Jon Doe');
         $pi->setDueDate(new \DateTime('2017-08-31 12:13:14'));

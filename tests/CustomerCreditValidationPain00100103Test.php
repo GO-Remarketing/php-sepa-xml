@@ -31,7 +31,7 @@ use Digitick\Sepa\TransferInformation\CustomerCreditTransferInformation;
 /**
  * Various schema validation tests.
  */
-class CustomerCreditValidationPain00100103Test extends \PHPUnit_Framework_TestCase
+class CustomerCreditValidationPain00100103Test extends \PHPUnit\Framework\TestCase
 {
     protected $schema;
 
@@ -40,7 +40,7 @@ class CustomerCreditValidationPain00100103Test extends \PHPUnit_Framework_TestCa
      */
     protected $dom;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->schema = __DIR__ . "/pain.001.001.03.xsd";
         $this->dom = new \DOMDocument('1.0', 'UTF-8');
@@ -58,9 +58,8 @@ class CustomerCreditValidationPain00100103Test extends \PHPUnit_Framework_TestCa
 
     /**
      * Test a transfer file with one payment and one transaction.
-     *
-     * @dataProvider scenarios
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('scenarios')]
     public function testSinglePaymentSingleTransWithMoreInfo($scenario)
     {
         $groupHeader = new GroupHeader('transferID', 'Me');
@@ -99,7 +98,7 @@ class CustomerCreditValidationPain00100103Test extends \PHPUnit_Framework_TestCa
     /**
      * @return array
      */
-    public function scenarios()
+    public static function scenarios()
     {
         return array(
             array(

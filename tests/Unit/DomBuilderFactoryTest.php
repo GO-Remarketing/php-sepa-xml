@@ -30,11 +30,9 @@ use Digitick\Sepa\TransferFile\CustomerDirectDebitTransferFile;
 use Digitick\Sepa\TransferInformation\CustomerCreditTransferInformation;
 use Digitick\Sepa\TransferInformation\CustomerDirectDebitTransferInformation;
 
-class DomBuilderFactoryTest extends \PHPUnit_Framework_TestCase
+class DomBuilderFactoryTest extends \PHPUnit\Framework\TestCase
 {
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function createReturnsCustomerCreditDomBuilderForCustomerCreditTransfer()
     {
         $groupHeader = new GroupHeader('123456788', 'Initiating Company');
@@ -48,9 +46,7 @@ class DomBuilderFactoryTest extends \PHPUnit_Framework_TestCase
         $this->assertInstanceOf('\Digitick\Sepa\DomBuilder\CustomerCreditTransferDomBuilder', $domBuilder);
     }
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function createReturnsCustomerDebitDomBuilderForCustomerDebitTransfer()
     {
         $groupHeader = new GroupHeader('123456788', 'Initiating Company');

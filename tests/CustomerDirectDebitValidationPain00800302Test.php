@@ -30,7 +30,7 @@ use Digitick\Sepa\PaymentInformation;
 use Digitick\Sepa\TransferFile\CustomerDirectDebitTransferFile;
 use Digitick\Sepa\TransferInformation\CustomerDirectDebitTransferInformation;
 
-class CustomerDirectDebitValidationPain00800302Test extends \PHPUnit_Framework_TestCase
+class CustomerDirectDebitValidationPain00800302Test extends \PHPUnit\Framework\TestCase
 {
     protected $schema;
 
@@ -39,7 +39,7 @@ class CustomerDirectDebitValidationPain00800302Test extends \PHPUnit_Framework_T
      */
     protected $dom;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->schema = __DIR__ . "/pain.008.003.02.xsd";
         $this->dom = new \DOMDocument('1.0', 'UTF-8');
@@ -145,12 +145,11 @@ class CustomerDirectDebitValidationPain00800302Test extends \PHPUnit_Framework_T
         $this->assertTrue($validated);
     }
 
-    /**
-     * @expectedException \Digitick\Sepa\Exception\InvalidTransferFileConfiguration
-     * @expectedExceptionMessage Payment must contain a SequenceType
-     */
     public function testValidationFailureSeqType()
     {
+        $this->expectException(\Digitick\Sepa\Exception\InvalidTransferFileConfiguration::class);
+        $this->expectExceptionMessage('Payment must contain a SequenceType');
+
         $groupHeader = new GroupHeader('transferID', 'Me');
         $sepaFile = new CustomerDirectDebitTransferFile($groupHeader);
 
@@ -165,12 +164,11 @@ class CustomerDirectDebitValidationPain00800302Test extends \PHPUnit_Framework_T
         $sepaFile->accept($domBuilder);
     }
 
-    /**
-     * @expectedException \Digitick\Sepa\Exception\InvalidTransferFileConfiguration
-     * @expectedExceptionMessage Payment must contain a CreditorSchemeId
-     */
     public function testValidationFailureCreditorId()
     {
+        $this->expectException(\Digitick\Sepa\Exception\InvalidTransferFileConfiguration::class);
+        $this->expectExceptionMessage('Payment must contain a CreditorSchemeId');
+
         $groupHeader = new GroupHeader('transferID', 'Me');
         $sepaFile = new CustomerDirectDebitTransferFile($groupHeader);
 

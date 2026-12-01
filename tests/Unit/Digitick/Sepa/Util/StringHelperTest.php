@@ -7,7 +7,7 @@ use Digitick\Sepa\Util\StringHelper;
 /**
  * Unit test for StringHelper
  */
-class StringHelperTest extends \PHPUnit_Framework_TestCase
+class StringHelperTest extends \PHPUnit\Framework\TestCase
 {
 
     /**

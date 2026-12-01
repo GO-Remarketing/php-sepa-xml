@@ -4,7 +4,7 @@ namespace tests;
 
 use Digitick\Sepa\TransferInformation\CustomerCreditTransferInformation;
 
-class CustomerCreditTransferInformationTest extends \PHPUnit_Framework_TestCase
+class CustomerCreditTransferInformationTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Tests whether the EndToEndId equals the name if no other identifier was supplied

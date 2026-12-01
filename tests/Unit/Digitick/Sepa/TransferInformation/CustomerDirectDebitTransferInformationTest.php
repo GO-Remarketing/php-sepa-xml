@@ -19,12 +19,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-class CustomerDirectDebitTransferInformationTest extends \PHPUnit_Framework_TestCase
+class CustomerDirectDebitTransferInformationTest extends \PHPUnit\Framework\TestCase
 {
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function hasAmendmentReturnsTrueForAmendments()
     {
         $transferInformation = new \Digitick\Sepa\TransferInformation\CustomerDirectDebitTransferInformation(
